@@ -1,0 +1,20 @@
+{
+  "name": "Motika - Graphic Designer & Visual Storyteller",
+  "short_name": "Motika",
+  "description": "Creating meaningful visual experiences through thoughtful design, precision, and artistic vision.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#d4af37",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["design", "portfolio", "creative"],
+  "lang": "en"
+}
