@@ -17,7 +17,7 @@ export const ProjectsPage = () => {
     isLoading,
     error,
   } = useProjects(
-    selectedCategory === "All" ? {} : { category: selectedCategory }
+    selectedCategory === "All" ? {} : { category: selectedCategory },
   );
 
   // Extract categories for filter buttons
@@ -48,7 +48,7 @@ export const ProjectsPage = () => {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="text-5xl md:text-6xl font-light mb-8 tracking-tight"
           >
-            Selected <span className="gold-gradient">Works</span>
+            Œuvres <span className="gold-gradient">Sélectionnées</span>
           </motion.h1>
 
           <motion.p
@@ -57,9 +57,9 @@ export const ProjectsPage = () => {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="text-xl text-white/70 font-light leading-relaxed max-w-3xl mx-auto"
           >
-            A curated collection of visual stories, each crafted with precision
-            and purpose. Explore the intersection of creativity and strategy
-            across various disciplines.
+            Une collection soigneusement sélectionnée d’histoires visuelles,
+            chacune conçue avec précision et intention. Découvrez l’alliance de
+            la créativité et de la stratégie à travers différentes disciplines.
           </motion.p>
         </div>
       </section>
@@ -81,7 +81,7 @@ export const ProjectsPage = () => {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => handleCategoryChange(category)}
-                className={`px-6 py-3 text-sm font-light tracking-wide transition-all duration-300 border border-white/20 hover:border-[#d4af37] ${
+                className={`px-6 py-3 text-sm font-light cursor-pointer tracking-wide transition-all duration-300 border border-white/20 hover:border-[#d4af37] ${
                   selectedCategory === category
                     ? "bg-[#d4af37] text-black border-[#d4af37]"
                     : "bg-transparent text-white hover:text-[#d4af37]"
@@ -115,12 +115,12 @@ export const ProjectsPage = () => {
             >
               <div className="text-6xl mb-6">⚠️</div>
               <h3 className="text-2xl font-light mb-4 text-white/80">
-                Something went wrong
+                Une erreur est survenue
               </h3>
               <p className="text-white/60 font-light mb-8">
                 {error instanceof Error
                   ? error.message
-                  : "Failed to load projects"}
+                  : "Échec du chargement des projets"}
               </p>
               <motion.button
                 whileHover={{ scale: 1.05 }}
@@ -128,7 +128,7 @@ export const ProjectsPage = () => {
                 onClick={() => window.location.reload()}
                 className="px-6 py-3 bg-[#d4af37] text-black font-light tracking-wide hover:bg-[#b8941f] transition-colors duration-300"
               >
-                Try Again
+                Réessayer
               </motion.button>
             </motion.div>
           ) : isLoading ? (
@@ -177,11 +177,11 @@ export const ProjectsPage = () => {
             >
               <div className="text-6xl mb-6">🎨</div>
               <h3 className="text-2xl font-light mb-4 text-white/80">
-                No projects found
+                Aucun projet trouvé
               </h3>
               <p className="text-white/60 font-light mb-8">
-                No projects match the selected category. Try selecting a
-                different filter.
+                Aucun projet ne correspond à la catégorie sélectionnée. Essayez
+                un autre filtre.
               </p>
               <motion.button
                 whileHover={{ scale: 1.05 }}
@@ -189,7 +189,7 @@ export const ProjectsPage = () => {
                 onClick={() => handleCategoryChange("All")}
                 className="px-6 py-3 bg-[#d4af37] text-black font-light tracking-wide hover:bg-[#b8941f] transition-colors duration-300"
               >
-                View All Projects
+                Voir tous les projets
               </motion.button>
             </motion.div>
           )}
@@ -205,19 +205,19 @@ export const ProjectsPage = () => {
           className="max-w-4xl mx-auto text-center"
         >
           <h2 className="text-4xl font-light mb-6 tracking-tight">
-            Have a Project in <span className="gold-gradient">Mind</span>?
+            Un projet en <span className="gold-gradient">tête</span> ?
           </h2>
           <p className="text-lg text-white/70 font-light mb-8 max-w-2xl mx-auto">
-            Let's collaborate to create something extraordinary. Every great
-            project starts with a conversation.
+            Collaborons pour créer quelque chose d’extraordinaire. Chaque grand
+            projet commence par une conversation.
           </p>
           <motion.button
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => (window.location.href = "/contact")}
-            className="px-8 py-4 bg-[#d4af37] text-black font-light tracking-wide hover:bg-[#b8941f] transition-all duration-300 hover:shadow-lg hover:shadow-[#d4af37]/20"
+            className="px-8 py-4 bg-[#d4af37] text-black cursor-pointer font-light tracking-wide hover:bg-[#b8941f] transition-all duration-300 hover:shadow-lg hover:shadow-[#d4af37]/20"
           >
-            Start a Project
+            Lancer un projet
           </motion.button>
         </motion.div>
       </section>

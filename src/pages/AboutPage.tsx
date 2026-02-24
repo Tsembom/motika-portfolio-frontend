@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Button } from "../components/ui/Button";
+import { FiStar, FiTarget, FiZap } from "react-icons/fi";
 
 export const AboutPage = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -21,7 +22,7 @@ export const AboutPage = () => {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="text-5xl md:text-6xl font-light mb-8 tracking-tight"
           >
-            About <span className="gold-gradient">Motika</span>
+            À propos de <span className="gold-gradient">Motika</span>
           </motion.h1>
 
           <motion.p
@@ -30,16 +31,14 @@ export const AboutPage = () => {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="text-xl text-white/70 font-light leading-relaxed"
           >
-            Where creativity meets precision in the art of visual storytelling.
+            Là où la créativité rencontre la précision dans l'art du récit
+            visuel.
           </motion.p>
         </div>
       </section>
-
-      {/* Main Content */}
       <section className="py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-            {/* Portrait Section */}
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -47,8 +46,7 @@ export const AboutPage = () => {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="relative"
             >
-              {/* Portrait Image Container */}
-              <div className="relative aspect-[4/5] overflow-hidden bg-gradient-to-br from-gray-800 to-gray-900 rounded-lg">
+              <div className="relative aspect-4/5 overflow-hidden bg-linear-to-br from-gray-800 to-gray-900 rounded-lg">
                 {/* Placeholder for portrait image */}
                 <div className="absolute inset-0 flex items-center justify-center">
                   <motion.div
@@ -73,7 +71,6 @@ export const AboutPage = () => {
                   </motion.div>
                 </div>
 
-                {/* Gold accent border */}
                 <motion.div
                   className="absolute inset-0 border-2 border-[#d4af37]/20 rounded-lg"
                   whileHover={{ borderColor: "rgba(212, 175, 55, 0.4)" }}
@@ -84,7 +81,7 @@ export const AboutPage = () => {
               {/* Floating decorative elements */}
               <motion.div
                 style={{ y }}
-                className="absolute -top-8 -right-8 w-16 h-16 bg-gradient-to-br from-[#d4af37] to-[#b8941f] rounded-full opacity-20 blur-xl"
+                className="absolute -top-8 -right-8 w-16 h-16 bg-linear-to-br from-[#d4af37] to-[#b8941f] rounded-full opacity-20 blur-xl"
               />
               <motion.div
                 style={{ y: useTransform(scrollYProgress, [0, 1], [-50, 50]) }}
@@ -109,7 +106,7 @@ export const AboutPage = () => {
                   transition={{ duration: 0.6, delay: 0.3 }}
                   className="text-2xl font-light mb-6 text-[#d4af37] tracking-wide"
                 >
-                  Design Philosophy
+                  Philosophie du design
                 </motion.h2>
 
                 <motion.p
@@ -119,11 +116,11 @@ export const AboutPage = () => {
                   transition={{ duration: 0.6, delay: 0.4 }}
                   className="text-lg font-light leading-relaxed text-white/80 mb-6"
                 >
-                  I believe that great design is not just about making things
-                  look beautiful—it's about creating meaningful connections
-                  between brands and their audiences. Every project is an
-                  opportunity to tell a story, evoke emotion, and inspire
-                  action.
+                  Je crois qu’un excellent design ne consiste pas seulement à
+                  rendre les choses belles, mais à créer des liens significatifs
+                  entre les marques et leur audience. Chaque projet est une
+                  occasion de raconter une histoire, de susciter des émotions et
+                  d’inspirer l’action.
                 </motion.p>
 
                 <motion.p
@@ -133,10 +130,11 @@ export const AboutPage = () => {
                   transition={{ duration: 0.6, delay: 0.5 }}
                   className="text-lg font-light leading-relaxed text-white/80"
                 >
-                  My approach combines strategic thinking with artistic vision,
-                  ensuring that every design decision serves both aesthetic and
-                  functional purposes. I draw inspiration from minimalism,
-                  typography, and the subtle interplay of light and shadow.
+                  Mon approche allie réflexion stratégique et vision artistique,
+                  garantissant que chaque choix de design répond à la fois à des
+                  objectifs esthétiques et fonctionnels. Je m’inspire du
+                  minimalisme, de la typographie et des jeux subtils de lumière
+                  et d’ombre.
                 </motion.p>
               </div>
 
@@ -149,7 +147,7 @@ export const AboutPage = () => {
                   transition={{ duration: 0.6, delay: 0.6 }}
                   className="text-xl font-light mb-4 text-[#d4af37] tracking-wide"
                 >
-                  Experience & Expertise
+                  Expérience & Expertise
                 </motion.h3>
 
                 <motion.div
@@ -161,19 +159,19 @@ export const AboutPage = () => {
                 >
                   <div className="flex items-center space-x-3">
                     <div className="w-2 h-2 bg-[#d4af37] rounded-full"></div>
-                    <span>Brand Identity & Visual Systems</span>
+                    <span>Identité de marque & Systèmes visuels</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <div className="w-2 h-2 bg-[#d4af37] rounded-full"></div>
-                    <span>Editorial & Publication Design</span>
+                    <span>Design éditorial & publications</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <div className="w-2 h-2 bg-[#d4af37] rounded-full"></div>
-                    <span>Digital & Web Design</span>
+                    <span>Design digital & web</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <div className="w-2 h-2 bg-[#d4af37] rounded-full"></div>
-                    <span>Packaging & Product Design</span>
+                    <span>Packaging & design produit</span>
                   </div>
                 </motion.div>
               </div>
@@ -192,14 +190,14 @@ export const AboutPage = () => {
                   onClick={() => (window.location.href = "/contact")}
                   className="mr-4"
                 >
-                  Let's Work Together
+                  Travaillons ensemble
                 </Button>
                 <Button
                   variant="outline"
                   size="lg"
                   onClick={() => (window.location.href = "/projects")}
                 >
-                  View Projects
+                  Voir les projets
                 </Button>
               </motion.div>
             </motion.div>
@@ -207,7 +205,6 @@ export const AboutPage = () => {
         </div>
       </section>
 
-      {/* Values Section */}
       <section className="py-20 px-6 bg-white/5">
         <div className="max-w-6xl mx-auto">
           <motion.div
@@ -218,33 +215,33 @@ export const AboutPage = () => {
             className="text-center mb-16"
           >
             <h2 className="text-4xl font-light mb-6 tracking-tight">
-              Core <span className="gold-gradient">Values</span>
+              Valeurs <span className="gold-gradient">Fondamentales</span>
             </h2>
             <p className="text-lg text-white/70 font-light max-w-2xl mx-auto">
-              The principles that guide every creative decision and client
-              collaboration.
+              Les principes qui guident chaque décision créative et
+              collaboration client.
             </p>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                title: "Precision",
+                title: "Précision",
                 description:
-                  "Every element serves a purpose. Every detail matters. Precision in design creates clarity in communication.",
-                icon: "⚡",
+                  "Chaque élément a un but. Chaque détail compte. La précision dans le design crée de la clarté dans la communication.",
+                icon: <FiZap className="text-4xl mb-4 mx-auto" />,
               },
               {
-                title: "Authenticity",
+                title: "Authenticité",
                 description:
-                  "Genuine design resonates. I help brands find and express their true voice through visual storytelling.",
-                icon: "✨",
+                  "Un design authentique résonne. J’aide les marques à trouver et exprimer leur vraie voix à travers le récit visuel.",
+                icon: <FiStar className="text-4xl mb-4 mx-auto" />,
               },
               {
                 title: "Innovation",
                 description:
-                  "Pushing boundaries while respecting timeless principles. Innovation balanced with proven design fundamentals.",
-                icon: "🎯",
+                  "Repousser les limites tout en respectant des principes intemporels. L’innovation équilibrée avec les fondamentaux du design.",
+                icon: <FiTarget className="text-4xl mb-4 mx-auto" />,
               },
             ].map((value, index) => (
               <motion.div
@@ -260,7 +257,7 @@ export const AboutPage = () => {
                 whileHover={{ y: -8 }}
                 className="text-center p-8 bg-white/5 rounded-lg border border-white/10 hover:border-[#d4af37]/30 transition-all duration-300"
               >
-                <div className="text-4xl mb-4">{value.icon}</div>
+                {value.icon}
                 <h3 className="text-xl font-light mb-4 text-[#d4af37]">
                   {value.title}
                 </h3>
@@ -272,8 +269,7 @@ export const AboutPage = () => {
           </div>
         </div>
       </section>
-
-      {/* Contact CTA Section */}
+      {/* Section CTA Contact */}
       <section className="py-20 px-6">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -283,19 +279,19 @@ export const AboutPage = () => {
           className="max-w-4xl mx-auto text-center"
         >
           <h2 className="text-4xl font-light mb-6 tracking-tight">
-            Ready to Create Something{" "}
-            <span className="gold-gradient">Extraordinary</span>?
+            Prêt à créer quelque chose de{" "}
+            <span className="gold-gradient">Extraordinaire</span> ?
           </h2>
           <p className="text-lg text-white/70 font-light mb-8 max-w-2xl mx-auto">
-            Let's discuss your vision and explore how we can bring it to life
-            through thoughtful, impactful design.
+            Discutons de votre vision et voyons comment nous pouvons la
+            concrétiser à travers un design réfléchi et impactant.
           </p>
           <Button
             variant="primary"
             size="lg"
             onClick={() => (window.location.href = "/contact")}
           >
-            Start a Conversation
+            Commencer la conversation
           </Button>
         </motion.div>
       </section>

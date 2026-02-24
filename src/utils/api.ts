@@ -8,7 +8,7 @@ const API_BASE_URL =
 // Create axios instance
 const axiosInstance = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 10000,
+  timeout: 300000, // 5 minutes for file uploads
   headers: {
     "Content-Type": "application/json",
   },
@@ -46,7 +46,7 @@ axiosInstance.interceptors.request.use(
   },
   (error) => {
     return Promise.reject(error);
-  }
+  },
 );
 
 // Response interceptor to handle auth errors
@@ -61,7 +61,7 @@ axiosInstance.interceptors.response.use(
       }
     }
     return Promise.reject(error);
-  }
+  },
 );
 
 export const api = {
@@ -81,7 +81,7 @@ export const api = {
     const response: AxiosResponse<T> = await axiosInstance.post(
       endpoint,
       data,
-      config
+      config,
     );
     return response.data;
   },
@@ -97,7 +97,7 @@ export const api = {
     const response: AxiosResponse<T> = await axiosInstance.put(
       endpoint,
       data,
-      config
+      config,
     );
     return response.data;
   },
@@ -113,7 +113,7 @@ export const api = {
     const response: AxiosResponse<T> = await axiosInstance.patch(
       endpoint,
       data,
-      config
+      config,
     );
     return response.data;
   },
@@ -250,7 +250,7 @@ export const api = {
 
     updateCategory: async (
       id: string,
-      data: { name?: string; description?: string; sortOrder?: number }
+      data: { name?: string; description?: string; sortOrder?: number },
     ) => {
       return api.patch(`/admin/categories/${id}`, data);
     },

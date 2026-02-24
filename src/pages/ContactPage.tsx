@@ -9,7 +9,6 @@ import type { ContactFormData } from "../services/contactService";
 export const ContactPage = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // Use TanStack Query mutation for form submission
   const { mutate: submitContact, isPending } = useContactSubmit();
 
   const {
@@ -17,9 +16,7 @@ export const ContactPage = () => {
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm<ContactFormData>({
-    mode: "onChange",
-  });
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   const onSubmit = async (data: ContactFormData) => {
     submitContact(data, {
@@ -28,8 +25,8 @@ export const ContactPage = () => {
         reset();
       },
       onError: (error) => {
-        console.error("Error submitting form:", error);
-        alert("Failed to send message. Please try again.");
+        console.error("Erreur lors de l'envoi du formulaire :", error);
+        alert("Échec de l'envoi du message. Veuillez réessayer.");
       },
     });
   };
@@ -114,14 +111,14 @@ export const ContactPage = () => {
           </motion.div>
 
           <h1 className="text-3xl font-light mb-4 tracking-tight">
-            Message Sent!
+            Message envoyé !
           </h1>
           <p className="text-white/70 font-light mb-8 leading-relaxed">
-            Thank you for reaching out. I'll get back to you within 24 hours.
+            Merci pour votre message. Je vous répondrai dans les 24 heures.
           </p>
 
           <Button variant="outline" onClick={() => setIsSubmitted(false)}>
-            Send Another Message
+            Envoyer un autre message
           </Button>
         </motion.div>
       </div>
@@ -139,7 +136,7 @@ export const ContactPage = () => {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="text-5xl md:text-6xl font-light mb-8 tracking-tight"
           >
-            Let's <span className="gold-gradient">Connect</span>
+            Entrons en <span className="gold-gradient">Contact</span>
           </motion.h1>
 
           <motion.p
@@ -148,8 +145,8 @@ export const ContactPage = () => {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="text-xl text-white/70 font-light leading-relaxed max-w-3xl mx-auto"
           >
-            Have a project in mind? I'd love to hear about your vision and
-            explore how we can bring it to life through thoughtful design.
+            Vous avez un projet en tête ? J’aimerais connaître votre vision et
+            voir comment nous pouvons la concrétiser grâce à un design réfléchi.
           </motion.p>
         </div>
       </section>
@@ -163,7 +160,7 @@ export const ContactPage = () => {
             transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
           >
             <h2 className="text-3xl font-light mb-8 tracking-tight">
-              Send a Message
+              Envoyer un message
             </h2>
 
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
@@ -173,16 +170,16 @@ export const ContactPage = () => {
                   htmlFor="name"
                   className="block text-sm font-light text-white/80 mb-2 tracking-wide"
                 >
-                  Name *
+                  Nom *
                 </label>
                 <input
                   type="text"
                   id="name"
                   {...register("name", {
-                    required: "Name is required",
+                    required: "Le nom est requis",
                     minLength: {
                       value: 2,
-                      message: "Name must be at least 2 characters",
+                      message: "Le nom doit contenir au moins 2 caractères",
                     },
                   })}
                   className={`w-full px-4 py-3 bg-transparent border-2 rounded-none font-light tracking-wide transition-all duration-300 focus:outline-none ${
@@ -190,7 +187,7 @@ export const ContactPage = () => {
                       ? "border-red-500 focus:border-red-400"
                       : "border-[#d4af37] focus:border-[#b8941f] hover:border-[#b8941f]"
                   }`}
-                  placeholder="Your full name"
+                  placeholder="Votre nom complet"
                 />
                 {errors.name && (
                   <motion.p
@@ -215,10 +212,10 @@ export const ContactPage = () => {
                   type="email"
                   id="email"
                   {...register("email", {
-                    required: "Email is required",
+                    required: "L'email est requis",
                     pattern: {
                       value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                      message: "Please enter a valid email address",
+                      message: "Veuillez entrer une adresse email valide",
                     },
                   })}
                   className={`w-full px-4 py-3 bg-transparent border-2 rounded-none font-light tracking-wide transition-all duration-300 focus:outline-none ${
@@ -226,7 +223,7 @@ export const ContactPage = () => {
                       ? "border-red-500 focus:border-red-400"
                       : "border-[#d4af37] focus:border-[#b8941f] hover:border-[#b8941f]"
                   }`}
-                  placeholder="your.email@example.com"
+                  placeholder="votre.email@example.com"
                 />
                 {errors.email && (
                   <motion.p
@@ -245,16 +242,16 @@ export const ContactPage = () => {
                   htmlFor="subject"
                   className="block text-sm font-light text-white/80 mb-2 tracking-wide"
                 >
-                  Subject *
+                  Sujet *
                 </label>
                 <input
                   type="text"
                   id="subject"
                   {...register("subject", {
-                    required: "Subject is required",
+                    required: "Le sujet est requis",
                     minLength: {
                       value: 5,
-                      message: "Subject must be at least 5 characters",
+                      message: "Le sujet doit contenir au moins 5 caractères",
                     },
                   })}
                   className={`w-full px-4 py-3 bg-transparent border-2 rounded-none font-light tracking-wide transition-all duration-300 focus:outline-none ${
@@ -262,7 +259,7 @@ export const ContactPage = () => {
                       ? "border-red-500 focus:border-red-400"
                       : "border-[#d4af37] focus:border-[#b8941f] hover:border-[#b8941f]"
                   }`}
-                  placeholder="What's this about?"
+                  placeholder="Quel est le sujet ?"
                 />
                 {errors.subject && (
                   <motion.p
@@ -286,10 +283,11 @@ export const ContactPage = () => {
                 <textarea
                   id="message"
                   {...register("message", {
-                    required: "Message is required",
+                    required: "Le message est requis",
                     minLength: {
                       value: 10,
-                      message: "Message must be at least 10 characters",
+                      message:
+                        "Le message doit contenir au moins 10 caractères",
                     },
                   })}
                   rows={6}
@@ -298,7 +296,7 @@ export const ContactPage = () => {
                       ? "border-red-500 focus:border-red-400"
                       : "border-[#d4af37] focus:border-[#b8941f] hover:border-[#b8941f]"
                   }`}
-                  placeholder="Tell me about your project, goals, timeline, and any specific requirements..."
+                  placeholder="Parlez-moi de votre projet, vos objectifs, votre planning et toutes vos exigences spécifiques..."
                 />
                 {errors.message && (
                   <motion.p
@@ -323,17 +321,17 @@ export const ContactPage = () => {
                   {isPending ? (
                     <div className="flex items-center justify-center">
                       <LoadingSpinner size="sm" className="mr-2" />
-                      Sending...
+                      Envoi...
                     </div>
                   ) : (
-                    "Send Message"
+                    "Envoyer le message"
                   )}
                 </Button>
               </motion.div>
             </form>
           </motion.div>
 
-          {/* Contact Information */}
+          {/* Contact Info */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
@@ -341,35 +339,33 @@ export const ContactPage = () => {
             className="lg:pl-8"
           >
             <h2 className="text-3xl font-light mb-8 tracking-tight">
-              Get in Touch
+              Prendre contact
             </h2>
 
             <div className="space-y-8">
-              {/* Contact Info */}
               <div>
                 <h3 className="text-xl font-light mb-4 text-[#d4af37]">
-                  Direct Contact
+                  Contact direct
                 </h3>
                 <div className="space-y-3">
                   <p className="text-white/80 font-light">
-                    <span className="text-white/60">Email:</span>{" "}
+                    <span className="text-white/60">Email :</span>{" "}
                     hello@motika.com
                   </p>
                   <p className="text-white/80 font-light">
-                    <span className="text-white/60">WhatsApp:</span> +1 (234)
+                    <span className="text-white/60">WhatsApp :</span> +1 (234)
                     567-8900
                   </p>
                   <p className="text-white/80 font-light">
-                    <span className="text-white/60">Response Time:</span> Within
-                    24 hours
+                    <span className="text-white/60">Temps de réponse :</span>{" "}
+                    Sous 24 heures
                   </p>
                 </div>
               </div>
 
-              {/* Social Links */}
               <div>
                 <h3 className="text-xl font-light mb-4 text-[#d4af37]">
-                  Connect
+                  Réseaux
                 </h3>
                 <div className="flex space-x-4">
                   {socialLinks.map((social) => (
@@ -389,41 +385,39 @@ export const ContactPage = () => {
                 </div>
               </div>
 
-              {/* Project Types */}
               <div>
                 <h3 className="text-xl font-light mb-4 text-[#d4af37]">
-                  Project Types
+                  Types de projets
                 </h3>
                 <div className="space-y-2 text-white/70 font-light">
-                  <p>• Brand Identity & Visual Systems</p>
-                  <p>• Editorial & Publication Design</p>
-                  <p>• Digital & Web Design</p>
-                  <p>• Packaging & Product Design</p>
-                  <p>• Art Direction & Creative Strategy</p>
+                  <p>• Identité de marque & systèmes visuels</p>
+                  <p>• Design éditorial & publication</p>
+                  <p>• Design digital & web</p>
+                  <p>• Packaging & design produit</p>
+                  <p>• Direction artistique & stratégie créative</p>
                 </div>
               </div>
 
-              {/* Process */}
               <div>
                 <h3 className="text-xl font-light mb-4 text-[#d4af37]">
-                  My Process
+                  Mon processus
                 </h3>
                 <div className="space-y-3 text-white/70 font-light">
                   <div className="flex items-start">
-                    <span className="text-[#d4af37] mr-3">1.</span>
-                    <span>Discovery & Strategy Session</span>
+                    <span className="text-[#d4af37] mr-3">1.</span>Découverte &
+                    session stratégique
                   </div>
                   <div className="flex items-start">
-                    <span className="text-[#d4af37] mr-3">2.</span>
-                    <span>Concept Development & Exploration</span>
+                    <span className="text-[#d4af37] mr-3">2.</span>Développement
+                    & exploration de concepts
                   </div>
                   <div className="flex items-start">
-                    <span className="text-[#d4af37] mr-3">3.</span>
-                    <span>Design Refinement & Iteration</span>
+                    <span className="text-[#d4af37] mr-3">3.</span>Affinement &
+                    itérations du design
                   </div>
                   <div className="flex items-start">
-                    <span className="text-[#d4af37] mr-3">4.</span>
-                    <span>Final Delivery & Implementation</span>
+                    <span className="text-[#d4af37] mr-3">4.</span>Livraison
+                    finale & mise en œuvre
                   </div>
                 </div>
               </div>
